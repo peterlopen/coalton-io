@@ -157,6 +157,22 @@ must be a power of 2 so the compiler can optimize the integer div operations.")
   (%pad6     0                                :type cl:fixnum)
   (%pad7     0                                :type cl:fixnum)
   (%pad8     0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad9     0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad10    0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad11    0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad12    0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad13    0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad14    0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad15    0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad16    0                                :type cl:fixnum)
 
   (tail      (cl:error "must provide tail")   :type cl-word)
   (%pad1-2   0                                :type cl:fixnum)
@@ -166,6 +182,22 @@ must be a power of 2 so the compiler can optimize the integer div operations.")
   (%pad1-6   0                                :type cl:fixnum)
   (%pad1-7   0                                :type cl:fixnum)
   (%pad1-8   0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-9   0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-10  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-11  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-12  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-13  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-14  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-15  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-16  0                                :type cl:fixnum)
 
   (slot-data (cl:error "must provide slots")  :type (cl:simple-array slot-data (2048)))
   (%pad2-2   0                                :type cl:fixnum)
@@ -175,6 +207,22 @@ must be a power of 2 so the compiler can optimize the integer div operations.")
   (%pad2-6   0                                :type cl:fixnum)
   (%pad2-7   0                                :type cl:fixnum)
   (%pad2-8   0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-9   0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-10  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-11  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-12  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-13  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-14  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-15  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-16  0                                :type cl:fixnum)
 
   (next      (cl:error "must provide next")   :type (cl:or cl:null prq%))
   (closed    (cl:error "must provide closed") :type cl:boolean))
@@ -186,10 +234,16 @@ must be a power of 2 so the compiler can optimize the integer div operations.")
            make-prq%))
 
 (cl:declaim (cl:type cl:fixnum +cache-line-size+ +slot-size+ +slots-per-cache-line+ +num-cache-lines+))
-(cl:defconstant +cache-line-size+ 128)
+(cl:defconstant +cache-line-size+
+  #+coalton-io-128-byte-cache-line 128
+  #-coalton-io-128-byte-cache-line 64)
 (cl:defconstant +slot-size+ (cl:+ 8 8))
 (cl:defconstant +slots-per-cache-line+ (cl:/ +cache-line-size+ +slot-size+))
 (cl:defconstant +num-cache-lines+ (cl:/ (cl:* +prq-length+ +slot-size+) +cache-line-size+))
+
+(cl:assert (cl:zerop (cl:mod +cache-line-size+ +slot-size+)))
+(cl:assert (cl:zerop (cl:mod (cl:* +prq-length+ +slot-size+)
+                             +cache-line-size+)))
 
 (cl:declaim (cl:inline to-slot-indices))
 (cl:defun to-slot-indices (i)
@@ -513,6 +567,22 @@ must be a power of 2 so the compiler can optimize the integer div operations.")
   (%pad1-6   0                                :type cl:fixnum)
   (%pad1-7   0                                :type cl:fixnum)
   (%pad1-8   0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-9   0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-10  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-11  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-12  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-13  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-14  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-15  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad1-16  0                                :type cl:fixnum)
 
   (tail    (cl:error "must provide tail"))
   (%pad2-2   0                                :type cl:fixnum)
@@ -522,6 +592,22 @@ must be a power of 2 so the compiler can optimize the integer div operations.")
   (%pad2-6   0                                :type cl:fixnum)
   (%pad2-7   0                                :type cl:fixnum)
   (%pad2-8   0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-9   0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-10  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-11  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-12  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-13  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-14  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-15  0                                :type cl:fixnum)
+  #+coalton-io-128-byte-cache-line
+  (%pad2-16  0                                :type cl:fixnum)
 
   (parkers (cl:error "must provide parkers")))
 
