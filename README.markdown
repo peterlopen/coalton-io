@@ -301,3 +301,15 @@ Run the tests in the REPL with:
 ```lisp
 (asdf:test-system "coalton-io")
 ```
+
+### Cache-line tuning
+
+The unbounded MPMC queue is tuned for 64-byte cache lines by default. To tune its
+internal padding and slot remapping for 128-byte cache lines, add
+`:coalton-io-128-byte-cache-line` to `*features*` before loading or compiling the
+system:
+
+```lisp
+(pushnew :coalton-io-128-byte-cache-line *features*)
+(asdf:load-system "coalton-io")
+```
